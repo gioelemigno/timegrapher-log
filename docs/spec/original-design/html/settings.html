@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Timegrapher Log mockup</title>
+<style>
+:root{--bg:#0b0f0e;--surf:#141a18;--card:#1e2623;--ink:#e6ebe8;--mute:#8f9a95;--acc:#5fbf9f;--accl:#23403a;--warn:#e0954a;--line:#2d3834}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);font-family:Roboto,Inter,system-ui,sans-serif;color:var(--ink);padding:28px}
+h1{font-size:20px;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,320px);gap:26px 30px}
+.cap{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase}
+.phone{width:320px;height:810px;background:var(--surf);border-radius:30px;border:6px solid #3a4440;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.status{height:24px;display:flex;justify-content:space-between;padding:6px 18px 0;font-size:11px;color:var(--mute)}
+.bar{padding:10px 18px 8px;font-size:19px;font-weight:600}
+.bar small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}
+.body{flex:1;padding:6px 18px;overflow:hidden;display:flex;flex-direction:column;gap:11px}
+.foot{padding:10px 18px 18px}
+.btn{background:var(--acc);color:#0b1f18;border-radius:26px;height:50px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+.btn.sec{background:var(--accl);color:var(--acc)}
+.btn.out{background:transparent;border:1.5px solid var(--acc);color:var(--acc)}
+.row{display:flex;gap:8px}
+.field{background:var(--card);border-radius:12px;padding:8px 12px;flex:1;border-bottom:2px solid var(--line)}
+.field label{display:block;font-size:10.5px;color:var(--mute)}
+.field b{font-size:15px;font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 11px;border-radius:9px;border:1px solid var(--line);font-size:12.5px;background:var(--surf)}
+.chip.on{background:var(--accl);border-color:var(--acc);color:var(--acc);font-weight:600}
+.lbl{font-size:11px;color:var(--mute);letter-spacing:.03em;margin-bottom:-4px}
+.sw{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:4px 2px}
+.tog{width:40px;height:22px;border-radius:11px;background:var(--acc);position:relative}.tog:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#0b1f18}
+.prog{height:5px;border-radius:3px;background:var(--line)}.prog i{display:block;height:100%;width:50%;background:var(--acc);border-radius:3px}
+.big{font-size:34px;font-weight:700;text-align:center;letter-spacing:-.01em}
+.center{align-items:center;text-align:center}
+.mono{font-variant-numeric:tabular-nums}
+.muted{color:var(--mute);font-size:13px}
+.startbtn{width:150px;height:150px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#0b1f18;box-shadow:0 8px 28px rgba(95,191,159,.25)}
+.ring{width:190px;height:190px;border-radius:50%;background:conic-gradient(var(--acc) 0 62%,var(--line) 62% 100%);display:flex;align-items:center;justify-content:center}
+.ring div{width:158px;height:158px;border-radius:50%;background:var(--surf);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:40px;font-weight:700}
+.photo{height:150px;border-radius:14px;background:#26302d;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lcd{width:210px;height:104px;background:#0d1a14;border:3px solid #6e7a74;border-radius:6px;padding:7px 9px;font-family:monospace;color:#6dff9d;font-size:12px;line-height:1.5}
+.tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:8px}
+.retake{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);color:#1d2623;font-size:11px;padding:4px 10px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-size:10px;color:var(--mute);font-weight:500;text-align:right;padding:2px 3px}th:first-child{text-align:left}
+td{padding:5px 3px;border-top:1px solid var(--line);text-align:right}td:first-child{text-align:left;font-weight:600}
+.th{display:inline-block;width:20px;height:14px;border-radius:3px;background:#26302d;vertical-align:middle;margin-right:4px}
+.stats{display:flex;gap:7px}.stat{flex:1;background:var(--card);border-radius:12px;padding:8px 9px}.stat span{font-size:10px;color:var(--mute);display:block}.stat b{font-size:17px}
+.ok{color:var(--acc)}.bad{color:var(--warn)}
+.info{background:var(--card);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--mute);line-height:1.4}
+</style></head><body>
+<style>
+.sec{font-size:11px;letter-spacing:.05em;color:var(--acc);font-weight:600;margin:4px 0 -3px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px;gap:10px}
+.item small{display:block;color:var(--mute);font-size:11.5px;margin-top:1px}
+.val{color:var(--mute);font-size:13px;text-align:right;white-space:nowrap}
+.tog.off{background:var(--line)}.tog.off:after{right:auto;left:3px;background:var(--mute)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}.seg span{padding:5px 9px}.seg .on{background:var(--accl);color:var(--acc);font-weight:600}
+.prow{display:flex;align-items:center;gap:7px;background:var(--card);border-radius:14px;padding:8px 10px}
+.prow .h{color:var(--mute);font-size:18px;letter-spacing:-2px;width:14px}
+.prow .n{width:20px;height:20px;border-radius:50%;background:var(--acc);color:#0b1f18;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.prow .t{flex:1;white-space:nowrap;font-size:14px;font-weight:600}.prow .t small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.prow.drag{border:1.5px solid var(--acc);box-shadow:0 6px 18px rgba(0,0,0,.45);transform:translateX(3px)}
+.add{border:1.5px dashed var(--line);border-radius:14px;padding:10px;text-align:center;color:var(--acc);font-size:13px;font-weight:600}
+</style></head><body>
+<h1>Settings, position sequence</h1><div class="sub">Dark mode draft. The sequence shown starts with DD, as an example.</div>
+<div class="grid">
+
+<div><div class="cap">A · Settings</div><div class="phone"><div class="status"><span>23:56</span><span>●●●</span></div>
+<div class="bar">Settings</div>
+<div class="body" style="gap:6px">
+<div class="sec">PROCEDURE</div>
+<div class="item"><div>Position sequence<small>DD · DU · CD · CU · CL · CR</small></div><div class="val">›</div></div>
+<div class="item"><div>Weishi period</div><div class="val">12 s ›</div></div>
+<div class="item"><div>Settle after placing</div><div class="val">30 s ›</div></div><div class="item"><div>Full updates to wait<small>After the Weishi reset · ≈ 54 s now</small></div><div class="val">3 ›</div></div>
+<div class="item"><div>Rest after winding</div><div class="val">15 min ›</div></div>
+<div class="sec">CUES</div>
+<div class="item"><span>Beep</span><div class="tog"></div></div>
+<div class="item"><span>Vibration</span><div class="tog"></div></div>
+<div class="item"><span>Voice (position names)</span><div class="tog off"></div></div>
+<div class="sec">PHOTOS</div>
+<div class="item"><div>Mounting photo<small>Once per session, before winding</small></div><div class="tog"></div></div>
+<div class="item"><div>Extra photo per position<small>Optional second picture</small></div><div class="tog off"></div></div>
+<div class="item"><div>Burn label into photos<small>Position and time on the image</small></div><div class="tog"></div></div><div class="sec">APPEARANCE</div>
+<div class="item"><span>Theme</span><div class="seg"><span>System</span><span>Light</span><span class="on">Dark</span></div></div>
+</div><div class="foot"></div></div></div>
+
+<div><div class="cap">B · Position sequence</div><div class="phone"><div class="status"><span>23:57</span><span>●●●</span></div>
+<div class="bar">Position sequence<small>Drag to reorder · switch off to skip</small></div>
+<div class="body" style="gap:7px">
+<div class="chips"><span class="chip">Standard 6</span><span class="chip">COSC 5</span><span class="chip">3 positions</span><span class="chip on">Custom</span></div>
+<div class="prow"><span class="h">⋮⋮</span><span class="n">1</span><svg class="ic" data-p="DD" width="30" height="30"></svg><div class="t">Dial down<small>DD · horizontal</small></div><div class="tog"></div></div>
+<div class="prow drag"><span class="h">⋮⋮</span><span class="n">2</span><svg class="ic" data-p="DU" width="30" height="30"></svg><div class="t">Dial up<small>DU · horizontal</small></div><div class="tog"></div></div>
+<div class="prow"><span class="h">⋮⋮</span><span class="n">3</span><svg class="ic" data-p="CD" width="30" height="30"></svg><div class="t">Crown down<small>CD · on the crown</small></div><div class="tog"></div></div>
+<div class="prow"><span class="h">⋮⋮</span><span class="n">4</span><svg class="ic" data-p="CU" width="30" height="30"></svg><div class="t">Crown up<small>CU · crown on top</small></div><div class="tog"></div></div>
+<div class="prow"><span class="h">⋮⋮</span><span class="n">5</span><svg class="ic" data-p="CL" width="30" height="30"></svg><div class="t">Crown left<small>CL · dial view</small></div><div class="tog"></div></div>
+<div class="prow"><span class="h">⋮⋮</span><span class="n">6</span><svg class="ic" data-p="CR" width="30" height="30"></svg><div class="t">Crown right<small>CR · dial view</small></div><div class="tog"></div></div>
+<div class="add">+ Add position (e.g. 45° dial up)</div>
+<div class="info">Save as default for:&nbsp; <b class="ok">This watch</b> · All watches</div>
+</div><div class="foot"><div class="row"><div class="btn out" style="flex:1">Reset</div><div class="btn" style="flex:2">Save sequence</div></div></div></div></div>
+
+</div>
+<script>const G='#5fbf9f',I='#e6ebe8',M='#8f9a95',F='#1e2623';
+const info={DD:['Dial down','face toward the table'],DU:['Dial up','face up'],CD:['Crown down','crown touches the table'],CU:['Crown up','crown at the top'],CL:['Crown left','crown to the left, 12 at the bottom'],CR:['Crown right','crown to the right, 12 at the top']};
+function ground(y){return `<line x1="10" y1="${y}" x2="110" y2="${y}" stroke="${M}" stroke-width="2.5" stroke-linecap="round"/>`}
+function inner(p){
+ let h='';
+ if(p==='DU'){
+  h=ground(106)+`<rect x="28" y="88" width="60" height="18" rx="4" fill="${F}" stroke="${I}" stroke-width="2.5"/><rect x="88" y="94" width="7" height="8" rx="2" fill="${G}"/>
+  <line x1="58" y1="88" x2="58" y2="79" stroke="${I}" stroke-width="2"/><line x1="64" y1="79" x2="44" y2="79" stroke="${I}" stroke-width="3" stroke-linecap="round"/><line x1="54" y1="84" x2="84" y2="84" stroke="${I}" stroke-width="2.2" stroke-linecap="round"/><circle cx="58" cy="79" r="2.8" fill="${I}"/>`;
+ } else if(p==='DD'){
+  h=ground(106)+`<rect x="28" y="78" width="60" height="18" rx="4" fill="${F}" stroke="${I}" stroke-width="2.5"/><rect x="88" y="84" width="7" height="8" rx="2" fill="${G}"/>
+  <line x1="58" y1="96" x2="58" y2="103" stroke="${I}" stroke-width="2"/><line x1="64" y1="103" x2="44" y2="103" stroke="${I}" stroke-width="3" stroke-linecap="round"/><line x1="54" y1="99" x2="84" y2="99" stroke="${I}" stroke-width="2.2" stroke-linecap="round"/><circle cx="58" cy="103" r="2.8" fill="${I}"/>`;
+ } else {
+  const rot={CR:0,CD:90,CL:180,CU:270}[p], cy=p==='CD'?68:74, cx=60, r=32, gy=106;
+  h=ground(gy)+`<g transform="rotate(${rot} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${F}" stroke="${I}" stroke-width="3"/>
+  <rect x="${cx+r}" y="${cy-5}" width="8" height="10" rx="2" fill="${G}"/>
+  <path d="M${cx} ${cy-r+5} l-4.5 8 h9z" fill="${I}"/>
+  <line x1="${cx}" y1="${cy}" x2="${cx-12}" y2="${cy-13}" stroke="${I}" stroke-width="3" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+6}" y2="${cy-18}" stroke="${I}" stroke-width="2.2" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${I}"/></g>`;
+ }
+ return h;}
+function icon(p,sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 120 120">${inner(p)}</svg>`}
+document.querySelectorAll('.ic').forEach(s=>{s.setAttribute('viewBox','8 32 104 78');s.setAttribute('width',50);s.setAttribute('height',38);s.innerHTML=inner(s.dataset.p);});</script></body></html>

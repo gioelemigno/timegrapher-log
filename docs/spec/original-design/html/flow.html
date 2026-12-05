@@ -1,0 +1,193 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Timegrapher Log mockup</title>
+<style>
+:root{--bg:#0b0f0e;--surf:#141a18;--card:#1e2623;--ink:#e6ebe8;--mute:#8f9a95;--acc:#5fbf9f;--accl:#23403a;--warn:#e0954a;--line:#2d3834}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);font-family:Roboto,Inter,system-ui,sans-serif;color:var(--ink);padding:28px}
+h1{font-size:20px;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(4,320px);gap:26px 30px}
+.cap{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase}
+.phone{width:320px;height:740px;background:var(--surf);border-radius:30px;border:6px solid #3a4440;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.status{height:24px;display:flex;justify-content:space-between;padding:6px 18px 0;font-size:11px;color:var(--mute)}
+.bar{padding:10px 18px 8px;font-size:19px;font-weight:600}
+.bar small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}
+.body{flex:1;padding:6px 18px;overflow:hidden;display:flex;flex-direction:column;gap:11px}
+.foot{padding:10px 18px 18px}
+.btn{background:var(--acc);color:#0b1f18;border-radius:26px;height:50px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+.btn.sec{background:var(--accl);color:var(--acc)}
+.btn.out{background:transparent;border:1.5px solid var(--acc);color:var(--acc)}
+.row{display:flex;gap:8px}
+.field{background:var(--card);border-radius:12px;padding:8px 12px;flex:1;border-bottom:2px solid var(--line)}
+.field label{display:block;font-size:10.5px;color:var(--mute)}
+.field b{font-size:15px;font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 11px;border-radius:9px;border:1px solid var(--line);font-size:12.5px;background:var(--surf)}
+.chip.on{background:var(--accl);border-color:var(--acc);color:var(--acc);font-weight:600}
+.lbl{font-size:11px;color:var(--mute);letter-spacing:.03em;margin-bottom:-4px}
+.sw{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:4px 2px}
+.tog{width:40px;height:22px;border-radius:11px;background:var(--acc);position:relative}.tog:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#0b1f18}
+.prog{height:5px;border-radius:3px;background:var(--line)}.prog i{display:block;height:100%;width:50%;background:var(--acc);border-radius:3px}
+.big{font-size:34px;font-weight:700;text-align:center;letter-spacing:-.01em}
+.center{align-items:center;text-align:center}
+.mono{font-variant-numeric:tabular-nums}
+.muted{color:var(--mute);font-size:13px}
+.startbtn{width:150px;height:150px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#0b1f18;box-shadow:0 8px 28px rgba(95,191,159,.25)}
+.ring{width:190px;height:190px;border-radius:50%;background:conic-gradient(var(--acc) 0 62%,var(--line) 62% 100%);display:flex;align-items:center;justify-content:center}
+.ring div{width:158px;height:158px;border-radius:50%;background:var(--surf);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:40px;font-weight:700}
+.photo{height:150px;border-radius:14px;background:#26302d;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lcd{width:210px;height:104px;background:#0d1a14;border:3px solid #6e7a74;border-radius:6px;padding:7px 9px;font-family:monospace;color:#6dff9d;font-size:12px;line-height:1.5}
+.tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:8px}
+.retake{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);color:#1d2623;font-size:11px;padding:4px 10px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-size:10px;color:var(--mute);font-weight:500;text-align:right;padding:2px 3px}th:first-child{text-align:left}
+td{padding:5px 3px;border-top:1px solid var(--line);text-align:right}td:first-child{text-align:left;font-weight:600}
+.th{display:inline-block;width:20px;height:14px;border-radius:3px;background:#26302d;vertical-align:middle;margin-right:4px}
+.stats{display:flex;gap:7px}.stat{flex:1;background:var(--card);border-radius:12px;padding:8px 9px}.stat span{font-size:10px;color:var(--mute);display:block}.stat b{font-size:17px}
+.ok{color:var(--acc)}.bad{color:var(--warn)}
+.info{background:var(--card);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--mute);line-height:1.4}
+
+.steps{display:flex;gap:6px;justify-content:center;font-size:11.5px}
+.steps span{padding:4px 9px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}
+.steps .done{color:var(--acc);border-color:var(--acc)}
+.steps .cur{background:var(--accl);color:var(--acc);border-color:var(--acc);font-weight:600}
+.tl{position:relative;height:78px;width:100%}
+.tl .line{position:absolute;left:0;right:0;top:20px;height:6px;border-radius:3px;background:var(--line)}
+.tl .fill{position:absolute;left:0;top:20px;height:6px;border-radius:3px;background:var(--acc)}
+.tl .band{position:absolute;top:10px;height:26px;border-radius:8px;background:rgba(95,191,159,.22);border:1px solid var(--acc);display:flex;align-items:center;justify-content:center;font-size:9.5px;color:var(--acc);font-weight:600}
+.tl .band.dim{opacity:.45}
+.tl .blab{position:absolute;top:-9px;font-size:10px;color:var(--acc);font-weight:600;margin-left:-26px;width:52px;text-align:center}
+.tl .blab.dim{opacity:.55}
+.tl .d{position:absolute;top:15px;width:16px;height:16px;border-radius:50%;margin-left:-8px;background:var(--surf);border:2px solid var(--mute)}
+.tl .d.full{border-color:var(--acc);background:var(--surf)}
+.tl .d.pass{background:var(--mute)}.tl .d.full.pass{background:var(--acc)}
+.tl .d.next{border-style:dashed}
+.tl .lab{position:absolute;top:40px;font-size:10px;color:var(--mute);margin-left:-14px;width:28px;text-align:center}
+.tl .flag{position:absolute;top:2px;width:2px;height:44px;margin-left:-1px;background:var(--warn);opacity:.9}
+.tl .flab{position:absolute;top:56px;font-size:10px;color:var(--warn);margin-left:-30px;width:60px;text-align:center}
+.cue{width:100%;border-radius:12px;padding:10px 12px;font-size:13px;text-align:center;background:var(--card);color:var(--mute)}
+.cue.hot{background:var(--accl);color:var(--ink);border:1.5px solid var(--acc)}
+.cue b{color:var(--ink)}
+.lcd2{width:100%;height:178px;background:#1520f0;border:3px solid #6e7a74;border-radius:6px;padding:7px 8px;font-family:monospace;position:relative;overflow:hidden}
+.lcd2 .top{background:#8ad0ff;color:#0a1030;font-weight:700;font-size:13px;display:flex;justify-content:space-between;padding:2px 6px}
+.lcd2 .sm{display:flex;justify-content:space-around;color:#8ad0ff;font-size:11px;margin-top:2px}
+.lcd2 .tr{position:absolute;left:12px;right:12px;border-top:2px dotted #8ad0ff}
+.lbl2{position:absolute;right:8px;bottom:8px;background:#fff;color:#111;font-weight:700;font-size:20px;padding:2px 9px;border-radius:7px}
+</style></head><body>
+<h1>Timegrapher session log: current design</h1><div class="sub">Dark mode. Sequence starts with DD; period 12 s; settle 30 s; wait for 3 full updates after the Weishi reset (about 54 s). Sample data.</div>
+<div class="grid">
+
+<div><div class="cap">1 · Session setup</div><div class="phone"><div class="status"><span>08:20</span><span>●●●</span></div>
+<div class="bar">New session<small>After service check</small></div>
+<div class="body" style="gap:9px">
+<div class="field" style="flex:none"><label>Watch</label><b>Seiko 7S26 · serviced 10 Nov</b></div>
+<div class="lbl">BEAT RATE (bph)</div><div class="chips"><span class="chip">18000</span><span class="chip on">21600</span><span class="chip">28800</span><span class="chip">36000</span></div>
+<div class="row"><div class="field"><label>Lift angle</label><b>53 °</b></div><div class="field"><label>Temperature</label><b>21.5 °C</b></div></div>
+<div class="sw"><span>Demagnetized</span><div class="tog"></div></div>
+<div class="lbl">SEQUENCE · edit in Settings</div><div class="chips"><span class="chip on">1 DD</span><span class="chip on">2 DU</span><span class="chip on">3 CD</span><span class="chip on">4 CU</span><span class="chip on">5 CL</span><span class="chip on">6 CR</span></div>
+<div class="row"><div class="field"><label>Weishi period</label><b>12 s</b></div><div class="field"><label>Settle</label><b>30 s</b></div></div>
+<div class="row"><div class="field"><label>Updates to wait</label><b>3 · ≈ 54 s</b></div><div class="field"><label>Rest after wind</label><b>15 min</b></div></div>
+<div class="field" style="flex:none"><label>Notes</label><b style="color:var(--mute);font-weight:400">e.g. new mainspring</b></div>
+</div><div class="foot"><div class="btn">Continue</div></div></div></div>
+
+<div><div class="cap">2 · Mounting photo</div><div class="phone"><div class="status"><span>08:24</span><span>●●●</span></div>
+<div class="bar">Mounting photo<small>Before winding</small></div>
+<div class="body" style="gap:12px">
+<div class="photo" style="height:310px;background:#1b2220">
+<svg width="270" height="260" viewBox="0 0 270 260"><rect x="20" y="215" width="230" height="22" rx="6" fill="#2d3834"/><rect x="40" y="150" width="190" height="14" rx="5" fill="#3a4541"/><rect x="40" y="110" width="14" height="54" rx="4" fill="#3a4541"/><rect x="216" y="110" width="14" height="54" rx="4" fill="#3a4541"/>
+<circle cx="135" cy="110" r="62" fill="#c9b47a" stroke="#8d7b4a" stroke-width="4"/><circle cx="135" cy="110" r="40" fill="none" stroke="#8d7b4a" stroke-width="3"/><circle cx="135" cy="110" r="10" fill="#8d7b4a"/><path d="M135 110 L165 92" stroke="#6b5c33" stroke-width="3"/>
+<rect x="95" y="170" width="80" height="34" rx="6" fill="#26302d" stroke="#5fbf9f" stroke-width="2"/><text x="135" y="192" fill="#5fbf9f" font-size="13" text-anchor="middle" font-family="monospace">MIC</text><path d="M135 204 V218" stroke="#5fbf9f" stroke-width="2"/></svg>
+<span class="tag">MOUNT · 08:24:51</span></div>
+<div class="muted" style="text-align:center">Show the holder, the movement and the microphone contact, so the setup can be repeated.</div>
+</div><div class="foot"><div class="btn" style="margin-bottom:8px">Take photo</div><div class="btn out">Skip</div></div></div></div>
+
+<div><div class="cap">3 · Wind the watch</div><div class="phone"><div class="status"><span>08:26</span><span>●●●</span></div>
+<div class="bar">Wind the watch<small>Seiko 7S26 · 21600 bph</small></div>
+<div class="body center" style="justify-content:center;gap:22px">
+<div class="muted" style="max-width:230px">Fully wind it, then press Start. Every reading will show the time since this moment.</div>
+<div class="startbtn">Start</div>
+<div class="field" style="flex:none;width:230px;text-align:center"><label>Rest before first position</label><b>− &nbsp; 15 min &nbsp; +</b></div>
+</div><div class="foot"><div class="btn out">Skip rest, go to first position</div></div></div></div>
+
+<div><div class="cap">4 · Place the watch</div><div class="phone"><div class="status"><span>08:41</span><span>●●●</span></div>
+<div class="bar">Position 1 of 6<small>Since wind 00:15:02</small></div>
+<div class="body center" style="gap:14px">
+<div class="prog" style="width:100%"><i style="width:0%"></i></div><div style="height:6px"></div>
+<div id="bigicon"></div>
+<div class="big">Dial down</div>
+<div class="muted">DD · face toward the table</div>
+</div><div class="foot"><div class="btn">Placed</div></div></div></div>
+
+<div><div class="cap">5 · Settle</div><div class="phone"><div class="status"><span>08:41</span><span>●●●</span></div>
+<div class="bar">Dial down<small>Since wind 00:15:20</small></div>
+<div class="body center" style="gap:16px;justify-content:center">
+<div class="steps"><span class="cur">1 Settle</span><span>2 Reset</span><span>3 Measure</span></div>
+<div id="icon5"></div>
+<div class="ring" style="background:conic-gradient(var(--acc) 0 40%,var(--line) 40% 100%)"><div><b class="mono">00:18</b><span class="muted">of 00:30</span></div></div>
+<div class="info" style="width:100%">Let the balance settle after handling. Do not touch the watch.<br>Next: reset the Weishi.</div>
+</div><div class="foot"><div class="row"><div class="btn sec" style="flex:1">+10 s</div><div class="btn out" style="flex:1">Skip</div></div></div></div></div>
+
+<div><div class="cap">6 · Reset and measure</div><div class="phone" id="s6"></div></div>
+
+<div><div class="cap">7 · Photo and values</div><div class="phone"><div class="status"><span>08:43</span><span>●●●</span></div>
+<div class="bar">Dial down: reading<small>Since wind 00:17:08</small></div>
+<div class="body" style="gap:9px">
+<div class="photo" style="height:auto;padding:6px;background:#26302d"><div class="lcd2"><div class="top"><span>-2s/d</span><span>263°</span><span>0.9ms</span><span>21600</span></div><div class="sm"><span>-2</span><span>-2</span><span>-2</span><span>-2</span></div>
+<div class="tr" style="top:92px"></div><div class="tr" style="top:104px;left:30px"></div><span class="lbl2">DD</span></div><span class="tag" style="top:auto;bottom:14px;left:14px">DD · 08:43:10</span></div>
+<div class="muted" style="font-size:11.5px">Small row: rate samples about 8 s apart, kept in the photo only.</div>
+<div class="row"><div class="field"><label>Rate s/d</label><b>-2</b></div><div class="field"><label>Amplitude °</label><b>263</b></div><div class="field"><label>Beat err ms</label><b>0.9</b></div></div>
+<div class="field" style="flex:none"><label>Note (optional)</label><b style="color:var(--mute);font-weight:400">e.g. trace wavy</b></div>
+</div><div class="foot"><div class="btn">Save · next: Dial up</div></div></div></div>
+
+<div><div class="cap">8 · Summary and export</div><div class="phone"><div class="status"><span>08:58</span><span>●●●</span></div>
+<div class="bar">Session summary<small>Seiko 7S26 · 12 Nov 2026</small></div>
+<div class="body">
+<table><tr><th>Pos</th><th>Min</th><th>Rate</th><th>Amp</th><th>BE</th></tr>
+<tr><td><span class="th"></span>DD</td><td>17</td><td>-2</td><td>263</td><td>0.9</td></tr>
+<tr><td><span class="th"></span>DU</td><td>19</td><td>+1</td><td>271</td><td>0.6</td></tr>
+<tr><td><span class="th"></span>CD</td><td>21</td><td>+4</td><td>240</td><td>0.8</td></tr>
+<tr><td><span class="th"></span>CU</td><td>23</td><td>+2</td><td>236</td><td>0.7</td></tr>
+<tr><td><span class="th"></span>CL</td><td>25</td><td>-1</td><td>232</td><td>1.1</td></tr>
+<tr><td><span class="th"></span>CR</td><td>27</td><td>+3</td><td>238</td><td>0.9</td></tr></table>
+<div class="stats"><div class="stat"><span>Mean rate</span><b>+0.5</b></div><div class="stat"><span>Delta</span><b class="ok">6 s/d</b></div><div class="stat"><span>Amp drop</span><b class="bad">29°</b></div></div>
+</div><div class="foot"><div class="btn" style="margin-bottom:8px">Export CSV + photos</div><div class="btn out">Schedule 24 h recheck</div></div></div></div>
+
+</div><script>const G='#5fbf9f',I='#e6ebe8',M='#8f9a95',F='#1e2623';
+const info={DD:['Dial down','face toward the table'],DU:['Dial up','face up'],CD:['Crown down','crown touches the table'],CU:['Crown up','crown at the top'],CL:['Crown left','crown to the left, 12 at the bottom'],CR:['Crown right','crown to the right, 12 at the top']};
+function ground(y){return `<line x1="10" y1="${y}" x2="110" y2="${y}" stroke="${M}" stroke-width="2.5" stroke-linecap="round"/>`}
+function inner(p){
+ let h='';
+ if(p==='DU'){
+  h=ground(106)+`<rect x="28" y="88" width="60" height="18" rx="4" fill="${F}" stroke="${I}" stroke-width="2.5"/><rect x="88" y="94" width="7" height="8" rx="2" fill="${G}"/>
+  <line x1="58" y1="88" x2="58" y2="79" stroke="${I}" stroke-width="2"/><line x1="64" y1="79" x2="44" y2="79" stroke="${I}" stroke-width="3" stroke-linecap="round"/><line x1="54" y1="84" x2="84" y2="84" stroke="${I}" stroke-width="2.2" stroke-linecap="round"/><circle cx="58" cy="79" r="2.8" fill="${I}"/>`;
+ } else if(p==='DD'){
+  h=ground(106)+`<rect x="28" y="78" width="60" height="18" rx="4" fill="${F}" stroke="${I}" stroke-width="2.5"/><rect x="88" y="84" width="7" height="8" rx="2" fill="${G}"/>
+  <line x1="58" y1="96" x2="58" y2="103" stroke="${I}" stroke-width="2"/><line x1="64" y1="103" x2="44" y2="103" stroke="${I}" stroke-width="3" stroke-linecap="round"/><line x1="54" y1="99" x2="84" y2="99" stroke="${I}" stroke-width="2.2" stroke-linecap="round"/><circle cx="58" cy="103" r="2.8" fill="${I}"/>`;
+ } else {
+  const rot={CR:0,CD:90,CL:180,CU:270}[p], cy=p==='CD'?68:74, cx=60, r=32, gy=106;
+  h=ground(gy)+`<g transform="rotate(${rot} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${F}" stroke="${I}" stroke-width="3"/>
+  <rect x="${cx+r}" y="${cy-5}" width="8" height="10" rx="2" fill="${G}"/>
+  <path d="M${cx} ${cy-r+5} l-4.5 8 h9z" fill="${I}"/>
+  <line x1="${cx}" y1="${cy}" x2="${cx-12}" y2="${cy-13}" stroke="${I}" stroke-width="3" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+6}" y2="${cy-18}" stroke="${I}" stroke-width="2.2" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${I}"/></g>`;
+ }
+ return h;}
+function icon(p,sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 120 120">${inner(p)}</svg>`}
+document.getElementById("bigicon").innerHTML=`<svg width="270" height="202" viewBox="8 32 104 78">${inner("DD")}</svg>`;
+const M6=[4.5,9.1,17.5,29.9,42.4,54.4],FULL6=3,NEXT6=66.4,END6=70,CUE6=58;
+const pc=t=>(t/END6*100).toFixed(1)+'%';
+function tl6(t){let h='<div class="tl"><div class="line"></div>';
+ h+=`<div class="fill" style="width:${pc(Math.min(t,END6))}"></div>`;
+ const on=t>=M6[5];
+ h+=`<div class="band ${on?'':'dim'}" style="left:${pc(M6[5])};width:${((NEXT6-M6[5])/END6*100).toFixed(1)}%"></div><span class="blab ${on?'':'dim'}" style="left:${pc((M6[5]+NEXT6)/2)}">photo OK</span>`;
+ M6.forEach((m,i)=>{h+=`<span class="d ${i>=FULL6?'full':''} ${t>=m?'pass':''}" style="left:${pc(m)}"></span>`});
+ h+=`<span class="d full next" style="left:${pc(NEXT6)}"></span>`;
+ [[M6[3],'30'],[M6[4],'42'],[M6[5],'54'],[NEXT6,'66']].forEach(([m,l])=>h+=`<span class="lab" style="left:${pc(m)}">${l}</span>`);
+ h+=`<div class="flag" style="left:${pc(CUE6)}"></div><span class="flab" style="left:${pc(CUE6)}">cue 58 s</span></div>`;return h;}
+document.getElementById('s6').innerHTML=`<div class="status"><span>08:42</span><span>●●●</span></div><div class="bar">Dial down<small>Since wind 00:16:05</small></div>
+<div class="body center" style="gap:16px"><div class="steps"><span class="done">✓ Settle</span><span class="done">✓ Reset</span><span class="cur">3 Measure</span></div>
+<div class="cue">Weishi shows the first full 12 s average (at 30 s).</div>
+<div class="big mono" style="margin-top:4px">00:38</div><div class="muted" style="margin-top:-10px">after the reset</div>${tl6(38)}</div>
+<div class="foot"><div class="row"><div class="btn out" style="flex:1">Restart</div><div class="btn sec" style="flex:1">Skip to photo</div></div></div>`;
+function ic5(p){const hz=(p==='DD'||p==='DU');return `<div style="height:92px;display:flex;align-items:flex-end;justify-content:center"><svg width="120" height="${hz?48:90}" viewBox="${hz?'8 68 104 42':'8 32 104 78'}">${inner(p)}</svg></div>`}
+document.getElementById("icon5").innerHTML=ic5("DD");
+</script></body></html>

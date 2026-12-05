@@ -1,0 +1,48 @@
+<!doctype html><meta charset=utf-8><style>
+:root{--bg:#141a19;--card:#1e2625;--ink:#e6ecea;--mut:#9aa8a5;--acc:#5ec4a3;--accc:#244640;--line:#34403e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,Arial,sans-serif;width:1130px;display:flex;gap:20px}
+.p{padding:0 20px 20px}h1{font-size:22px;margin:0}.sub{color:var(--mut);font-size:14px}
+.top{display:flex;gap:18px;align-items:center;padding:22px 20px 14px}
+.watch{border:2px solid var(--acc);background:var(--accc);border-radius:16px;padding:14px 16px;font-weight:600;font-size:17px;display:flex;gap:12px;align-items:center}
+.lab{color:var(--acc);font-size:11.5px;letter-spacing:.9px;font-weight:600;margin:20px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:14px}
+.chip.on{background:var(--accc);color:var(--acc);border-color:var(--accc);font-weight:600}
+.pos{border:2px solid var(--acc);background:var(--accc);color:var(--acc);border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center}
+.pos.off{border:2px dashed var(--line);background:transparent;color:#667370;text-decoration:line-through;font-weight:500}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.c{background:var(--card);border-radius:14px;padding:12px 14px}.c small{color:var(--mut);font-size:12px;display:block}.c b{font-size:17px}
+.c.hint{color:#6f7d7a;font-size:16px}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);margin-top:6px}
+.tog{width:46px;height:26px;border-radius:13px;border:2px solid var(--line);position:relative}.tog:after{content:"";position:absolute;left:4px;top:3px;width:16px;height:16px;border-radius:8px;background:#8a9694}
+.btn{margin:20px 20px;background:var(--acc);color:#102;text-align:center;padding:15px;border-radius:30px;font-weight:700;font-size:17px}
+.note{color:var(--mut);font-size:12px;margin-top:8px}
+.bd{display:inline-block;background:var(--accc);color:var(--acc);font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px}
+</style><style>.sc{width:360px;background:#141a19;height:860px;overflow:hidden;position:relative}
+.warn{border:2px solid #e0a74a;background:rgba(224,167,74,.13);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:13.5px;line-height:1.35;color:#f0c98a}
+.warn b{color:#f6d9a8}.wb{display:inline-block;margin-top:8px;border:1px solid #e0a74a;color:#f6d9a8;border-radius:10px;padding:6px 12px;font-weight:600;font-size:13px}
+.r{display:flex;justify-content:space-between;padding:13px 20px;font-size:16px;align-items:center}.r small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.v{color:var(--mut)}
+.hl{outline:2px solid var(--acc);outline-offset:-2px;border-radius:10px;margin:0 8px;padding:13px 12px;background:#1b2423}
+.f{display:flex;justify-content:space-between}.inp{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;margin-top:8px}
+</style><div class=sc><div class=top><span style="font-size:24px">←</span><div><h1>Settings</h1></div></div>
+<div class=lab>PROCEDURE</div><div class=r><div>Weishi period</div><span class=v>12 s</span></div>
+<div class=r><div>Weishi beat rate</div><span class=v>Auto</span></div>
+<div class=hl><div class=r style="padding:0"><div>Weishi lift angle<small>Default for each new session</small></div><span class=v style="color:var(--acc);font-weight:600">52°</span></div></div>
+<div class=r><div>Settle after placing</div><span class=v>30 s</span></div><div class=r><div>Full updates to wait</div><span class=v>3</span></div><div class=r><div>Rest after winding</div><span class=v>15 min</span></div></div><div class=sc><div class=top><span style="font-size:24px">←</span><div><h1>New session</h1><div class=sub>After service check</div></div></div><div class=p>
+<div class=watch>⌚ ST3600 <span class=sub style="margin-left:auto;font-weight:400;font-size:13px">lift 52°</span></div>
+<div class=lab>WEISHI SETTINGS</div>
+<div class=sub style="margin-bottom:8px">Beat rate</div>
+<div class=row style="flex-wrap:nowrap"><div class="chip on">Auto</div><div class=c style="flex:1;padding:9px 14px;display:flex;justify-content:space-between"><span style="color:#6f7d7a">Enter a number</span><span style="color:var(--mut)">bph</span></div></div>
+<div class=sub style="margin:14px 0 0">Lift angle</div>
+<div class=inp style=""><b style="font-size:17px;">52</b><span class=sub>°</span></div>
+<div class=g><div class=c><small>Weishi period</small><b>12 s</b></div><div class=c><small>Updates to wait</small><b>3 · ≈ 54 s</b></div></div>
+<div class=lab>THIS SESSION</div><div class=g style="margin-top:0"><div class=c><small>Temperature</small><b style="color:#6f7d7a;font-weight:400">°C</b></div><div class=c style="display:flex;justify-content:space-between;align-items:center"><span>Demagnetized</span><div class=tog></div></div></div>
+</div></div><div class=sc><div class=top><span style="font-size:24px">←</span><div><h1>New session</h1><div class=sub>After service check</div></div></div><div class=p>
+<div class=watch>⌚ ST3600 <span class=sub style="margin-left:auto;font-weight:400;font-size:13px">lift 44°</span></div>
+<div class=lab>WEISHI SETTINGS</div>
+<div class=sub style="margin-bottom:8px">Beat rate</div>
+<div class=row style="flex-wrap:nowrap"><div class="chip on">Auto</div><div class=c style="flex:1;padding:9px 14px;display:flex;justify-content:space-between"><span style="color:#6f7d7a">Enter a number</span><span style="color:var(--mut)">bph</span></div></div>
+<div class=sub style="margin:14px 0 0">Lift angle</div>
+<div class=inp style="border:2px solid #e0a74a"><b style="font-size:17px;color:#f0c98a">52</b><span class=sub>°</span></div><div class=warn><b>Lift angle differs from the watch.</b><br>ST3600 is set to 44°, the Weishi is at 52°. Amplitude readings will be off unless the Weishi is set to 44°.<br><span class=wb>Use 44° for this session</span></div>
+<div class=g><div class=c><small>Weishi period</small><b>12 s</b></div><div class=c><small>Updates to wait</small><b>3 · ≈ 54 s</b></div></div>
+<div class=lab>THIS SESSION</div><div class=g style="margin-top:0"><div class=c><small>Temperature</small><b style="color:#6f7d7a;font-weight:400">°C</b></div><div class=c style="display:flex;justify-content:space-between;align-items:center"><span>Demagnetized</span><div class=tog></div></div></div>
+</div></div>

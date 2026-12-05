@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Timegrapher Log mockup</title>
+<style>
+:root{--bg:#0b0f0e;--surf:#141a18;--card:#1e2623;--ink:#e6ebe8;--mute:#8f9a95;--acc:#5fbf9f;--accl:#23403a;--warn:#e0954a;--line:#2d3834}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);font-family:Roboto,Inter,system-ui,sans-serif;color:var(--ink);padding:28px}
+h1{font-size:20px;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(4,320px);gap:26px 30px}
+.cap{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase}
+.phone{width:320px;height:740px;background:var(--surf);border-radius:30px;border:6px solid #3a4440;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.status{height:24px;display:flex;justify-content:space-between;padding:6px 18px 0;font-size:11px;color:var(--mute)}
+.bar{padding:10px 18px 8px;font-size:19px;font-weight:600}
+.bar small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}
+.body{flex:1;padding:6px 18px;overflow:hidden;display:flex;flex-direction:column;gap:11px}
+.foot{padding:10px 18px 18px}
+.btn{background:var(--acc);color:#0b1f18;border-radius:26px;height:50px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+.btn.sec{background:var(--accl);color:var(--acc)}
+.btn.out{background:transparent;border:1.5px solid var(--acc);color:var(--acc)}
+.row{display:flex;gap:8px}
+.field{background:var(--card);border-radius:12px;padding:8px 12px;flex:1;border-bottom:2px solid var(--line)}
+.field label{display:block;font-size:10.5px;color:var(--mute)}
+.field b{font-size:15px;font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 11px;border-radius:9px;border:1px solid var(--line);font-size:12.5px;background:var(--surf)}
+.chip.on{background:var(--accl);border-color:var(--acc);color:var(--acc);font-weight:600}
+.lbl{font-size:11px;color:var(--mute);letter-spacing:.03em;margin-bottom:-4px}
+.sw{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:4px 2px}
+.tog{width:40px;height:22px;border-radius:11px;background:var(--acc);position:relative}.tog:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#0b1f18}
+.prog{height:5px;border-radius:3px;background:var(--line)}.prog i{display:block;height:100%;width:50%;background:var(--acc);border-radius:3px}
+.big{font-size:34px;font-weight:700;text-align:center;letter-spacing:-.01em}
+.center{align-items:center;text-align:center}
+.mono{font-variant-numeric:tabular-nums}
+.muted{color:var(--mute);font-size:13px}
+.startbtn{width:150px;height:150px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#0b1f18;box-shadow:0 8px 28px rgba(95,191,159,.25)}
+.ring{width:190px;height:190px;border-radius:50%;background:conic-gradient(var(--acc) 0 62%,var(--line) 62% 100%);display:flex;align-items:center;justify-content:center}
+.ring div{width:158px;height:158px;border-radius:50%;background:var(--surf);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:40px;font-weight:700}
+.photo{height:150px;border-radius:14px;background:#26302d;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lcd{width:210px;height:104px;background:#0d1a14;border:3px solid #6e7a74;border-radius:6px;padding:7px 9px;font-family:monospace;color:#6dff9d;font-size:12px;line-height:1.5}
+.tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:8px}
+.retake{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);color:#1d2623;font-size:11px;padding:4px 10px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-size:10px;color:var(--mute);font-weight:500;text-align:right;padding:2px 3px}th:first-child{text-align:left}
+td{padding:5px 3px;border-top:1px solid var(--line);text-align:right}td:first-child{text-align:left;font-weight:600}
+.th{display:inline-block;width:20px;height:14px;border-radius:3px;background:#26302d;vertical-align:middle;margin-right:4px}
+.stats{display:flex;gap:7px}.stat{flex:1;background:var(--card);border-radius:12px;padding:8px 9px}.stat span{font-size:10px;color:var(--mute);display:block}.stat b{font-size:17px}
+.ok{color:var(--acc)}.bad{color:var(--warn)}
+.info{background:var(--card);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--mute);line-height:1.4}
+
+.steps{display:flex;gap:6px;justify-content:center;font-size:11.5px}
+.steps span{padding:4px 9px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}
+.steps .done{color:var(--acc);border-color:var(--acc)}
+.steps .cur{background:var(--accl);color:var(--acc);border-color:var(--acc);font-weight:600}
+.tl{position:relative;height:54px;width:100%}
+.tl .line{position:absolute;left:0;right:0;top:14px;height:5px;border-radius:3px;background:var(--line)}
+.tl .fill{position:absolute;left:0;top:14px;height:5px;border-radius:3px;background:var(--acc);width:63%}
+.tl .d{position:absolute;top:9px;width:15px;height:15px;border-radius:50%;margin-left:-7px;background:var(--surf);border:2px solid var(--mute)}
+.tl .d.full{border-color:var(--acc);background:var(--acc)}
+.tl .lab{position:absolute;top:30px;font-size:10px;color:var(--mute);margin-left:-12px;width:24px;text-align:center}
+.lcd2{width:100%;height:178px;background:#1520f0;border:3px solid #6e7a74;border-radius:6px;padding:7px 8px;font-family:monospace;position:relative;overflow:hidden}
+.lcd2 .top{background:#8ad0ff;color:#0a1030;font-weight:700;font-size:13px;display:flex;justify-content:space-between;padding:2px 6px}
+.lcd2 .sm{display:flex;justify-content:space-around;color:#8ad0ff;font-size:11px;margin-top:2px}
+.lcd2 .tr{position:absolute;left:12px;right:12px;border-top:2px dotted #8ad0ff}
+.lbl2{position:absolute;right:8px;bottom:8px;background:#fff;color:#111;font-weight:700;font-size:20px;padding:2px 9px;border-radius:7px}
+
+.tl{position:relative;height:78px;width:100%}
+.tl .line{position:absolute;left:0;right:0;top:20px;height:6px;border-radius:3px;background:var(--line)}
+.tl .fill{position:absolute;left:0;top:20px;height:6px;border-radius:3px;background:var(--acc)}
+.tl .band{position:absolute;top:10px;height:26px;border-radius:8px;background:rgba(95,191,159,.22);border:1px solid var(--acc);display:flex;align-items:center;justify-content:center;font-size:9.5px;color:var(--acc);font-weight:600}
+.tl .band.dim{opacity:.45}
+.tl .blab{position:absolute;top:-9px;font-size:10px;color:var(--acc);font-weight:600;margin-left:-26px;width:52px;text-align:center}
+.tl .blab.dim{opacity:.55}
+.tl .d{position:absolute;top:15px;width:16px;height:16px;border-radius:50%;margin-left:-8px;background:var(--surf);border:2px solid var(--mute)}
+.tl .d.full{border-color:var(--acc);background:var(--surf)}
+.tl .d.pass{background:var(--mute)}.tl .d.full.pass{background:var(--acc)}
+.tl .d.next{border-style:dashed}
+.tl .lab{position:absolute;top:40px;font-size:10px;color:var(--mute);margin-left:-14px;width:28px;text-align:center}
+.tl .flag{position:absolute;top:2px;width:2px;height:44px;margin-left:-1px;background:var(--warn);opacity:.9}
+.tl .flab{position:absolute;top:56px;font-size:10px;color:var(--warn);margin-left:-30px;width:60px;text-align:center}
+.cue{width:100%;border-radius:12px;padding:10px 12px;font-size:13px;text-align:center;background:var(--card);color:var(--mute)}
+.cue.hot{background:var(--accl);color:var(--ink);border:1.5px solid var(--acc)}
+.cue b{color:var(--ink)}
+</style></head><body>
+<h1>Screen 6: reset and measure, how the bar works</h1><div class="sub">Period 12 s, wait for 3 full updates. Markers = Weishi display updates. Orange flag = beep and photo cue (last update + 4 s). Sample times.</div>
+<div class="grid" id="g"></div>
+<script>
+const M=[4.5,9.1,17.5,29.9,42.4,54.4], FULLFROM=3, NEXT=66.4, END=70, CUE=58;
+const pct=t=>(t/END*100).toFixed(1)+'%';
+function tl(t){
+  let h='<div class="tl"><div class="line"></div>';
+  if(t!==null) h+=`<div class="fill" style="width:${pct(Math.min(t,END))}"></div>`;
+  h+=`<div class="band ${t!==null&&t>=M[5]?'':'dim'}" style="left:${pct(M[5])};width:${((NEXT-M[5])/END*100).toFixed(1)}%"></div><span class="blab ${t!==null&&t>=M[5]?'':'dim'}" style="left:${pct((M[5]+NEXT)/2)}">photo OK</span>`;
+  M.forEach((m,i)=>{const full=i>=FULLFROM;h+=`<span class="d ${full?'full':''} ${t!==null&&t>=m?'pass':''}" style="left:${pct(m)}"></span>`});
+  h+=`<span class="d full next" style="left:${pct(NEXT)}"></span>`;
+  [[M[3],'30'],[M[4],'42'],[M[5],'54'],[NEXT,'66']].forEach(([m,l])=>h+=`<span class="lab" style="left:${pct(m)}">${l}</span>`);
+  h+=`<div class="flag" style="left:${pct(CUE)}"></div><span class="flab" style="left:${pct(CUE)}">cue 58 s</span></div>`;
+  return h;}
+const mm=t=>'00:'+String(Math.floor(t)).padStart(2,'0');
+const S=[
+ {cap:'A · Waiting for the reset',t:null,time:'00:00',steps:['done','cur','','Settle ✓|2 Reset|3 Measure'],cue:'<b>Press reset on the Weishi</b>, then tap "Reset done" at the same moment.',hot:true,txt:'The bar starts when you tap.',foot:'<div class="btn">Reset done</div>'},
+ {cap:'B · 12 s after the reset',t:12,time:'00:12',cue:'Weishi shows warm-up averages (shorter than 12 s).',txt:'',foot:'<div class="row"><div class="btn out" style="flex:1">Restart</div><div class="btn sec" style="flex:1">Skip to photo</div></div>'},
+ {cap:'C · 38 s after the reset',t:38,time:'00:38',cue:'Weishi shows the first full 12 s average (at 30 s).',txt:'',foot:'<div class="row"><div class="btn out" style="flex:1">Restart</div><div class="btn sec" style="flex:1">Skip to photo</div></div>'},
+ {cap:'D · 59 s: photo cue',t:59,time:'00:59',cue:'<b>Take the photo now.</b> The display is valid until the next update at about 66 s.',hot:true,txt:'',foot:'<div class="btn" style="margin-bottom:8px">Take photo</div><div class="btn out">Restart</div>'}
+];
+document.getElementById('g').innerHTML=S.map((s,i)=>`<div><div class="cap">${s.cap}</div><div class="phone" style="height:540px"><div class="status"><span>08:4${i}</span><span>●●●</span></div>
+<div class="bar">Dial down<small>Since wind 00:16:0${i}</small></div>
+<div class="body center" style="gap:16px">
+<div class="steps"><span class="done">✓ Settle</span><span class="${i===0?'cur':'done'}">${i===0?'2 Reset':'✓ Reset'}</span><span class="${i===0?'':'cur'}">3 Measure</span></div>
+<div class="cue ${s.hot?'hot':''}">${s.cue}</div>
+<div class="big mono" style="margin-top:4px;${s.t===null?'color:var(--mute)':''}">${s.time}</div><div class="muted" style="margin-top:-10px">after the reset</div>
+${tl(s.t)}
+</div><div class="foot">${s.foot}</div></div></div>`).join('');
+</script></body></html>
